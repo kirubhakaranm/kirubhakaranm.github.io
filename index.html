@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karan Sundaram - Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- PASTE YOUR GOOGLE ANALYTICS TRACKING CODE HERE -->
+     <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FYW3LEEPZM"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FYW3LEEPZM');
+    </script>
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f1f5f9;
+            overflow-x: hidden; /* Prevent horizontal scrollbar from animations */
+        }
+        .bg-custom-gray { background-color: #111111; }
+        .border-custom-gray { border-color: #27272a; }
+        .glassmorphism {
+            background: rgba(17, 17, 17, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(39, 39, 42, 0.5);
+        }
+        .project-card {
+             transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        .modal-content {
+            transition: transform 0.25s ease;
+        }
+        /* Timeline line */
+        .timeline-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: #374151; /* gray-700 */
+            left: 1.125rem; /* Center the line on the icon */
+            top: 2.5rem; /* Start below the icon */
+            bottom: -1rem; /* Extend to the next item */
+        }
+        /* Gradient Theme */
+        .tag-gradient, .icon-gradient, .btn-gradient {
+            background-image: linear-gradient(to right, #3b82f6, #14b8a6);
+        }
+        .filter-btn.active {
+            background-image: linear-gradient(to right, #3b82f6, #14b8a6);
+            color: white;
+            border-color: transparent;
+        }
+        .highlight-name, .title-gradient {
+            background: -webkit-linear-gradient(45deg, #3b82f6, #14b8a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Full-screen Hero */
+        .hero-section {
+            background-image: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.7)), url('https://images.unsplash.com/photo-1593349480503-64d4263fd46a?q=80&w=2940&auto=format&fit=crop'); /* Replace with your image URL */
+            background-size: cover;
+            background-position: center;
+        }
+        /* Scroll Animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Featured Project Gradient Border */
+        .featured-project {
+            position: relative;
+            z-index: 1;
+            border: 3px solid transparent;
+        }
+        .featured-project::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -3px; /* Must be negative of the border-width */
+            border-radius: inherit; 
+            background: linear-gradient(to right, #3b82f6, #14b8a6);
+        }
+        /* Modal Gradient Border */
+        .gradient-border-modal {
+            position: relative;
+            z-index: 1;
+            border: 3px solid transparent;
+        }
+        .gradient-border-modal::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -3px; /* Must be negative of the border-width */
+            border-radius: inherit;
+            background: #27272a;
+        }
+        /* Testimonial Slider */
+        .testimonial-slider {
+            overflow: hidden;
+        }
+        .slides-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            flex: 0 0 100%;
+        }
+        .pagination-dot {
+            cursor: pointer;
+            height: 12px;
+            width: 12px;
+            margin: 0 4px;
+            background-color: #4b5563; /* gray-600 */
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+        .pagination-dot.active {
+            background-color: #3b82f6; /* blue-500 */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="glassmorphism sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white">KM.</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="text-slate-300 hover:text-blue-500 transition-colors">About</a>
+                <a href="#timeline" class="text-slate-300 hover:text-blue-500 transition-colors">Journey</a>
+                <a href="#projects" class="text-slate-300 hover:text-blue-500 transition-colors">Projects</a>
+                <a href="#skills" class="text-slate-300 hover:text-blue-500 transition-colors">Skills</a>
+                <a href="#contact" class="btn-gradient text-white font-medium py-2 px-4 rounded-lg transition-shadow shadow-lg hover:shadow-blue-500/50">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-slate-300 focus:outline-none">
+                <i class="fas fa-bars fa-lg"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden">
+             <a href="#about" class="block py-2 px-6 text-slate-300 hover:bg-gray-800">About</a>
+             <a href="#timeline" class="block py-2 px-6 text-slate-300 hover:bg-gray-800">Journey</a>
+            <a href="#projects" class="block py-2 px-6 text-slate-300 hover:bg-gray-800">Projects</a>
+            <a href="#skills" class="block py-2 px-6 text-slate-300 hover:bg-gray-800">Skills</a>
+            <a href="#contact" class="block py-2 px-6 text-slate-300 hover:bg-gray-800">Contact</a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-section h-screen flex flex-col justify-center items-center text-center px-6">
+            <h1 class="text-5xl md:text-7xl font-black leading-tight">
+                <span class="text-slate-100">Kirubha<span class="highlight-name">karan</span> Meenakshi Sundaram</span><br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-teal-400">Building the Future with Data and Perception</span>
+            </h1>
+            <p class="mt-6 text-lg md:text-xl max-w-3xl text-slate-300">I transform complex data into intelligent systems, from manufacturing analytics to 3D computer vision for autonomous vehicles.</p>
+            <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#projects" class="btn-gradient text-white font-semibold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105">View My Work</a>
+                <a href="https://calendly.com/kirubhakaranm/30min" target="_blank" class="bg-custom-gray border border-custom-gray hover:bg-gray-800 text-slate-200 font-semibold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105">Schedule a Meeting</a>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-6">
+            <!-- About Section -->
+            <section id="about" class="py-32 fade-in-section">
+                <h2 class="text-5xl font-extrabold text-center mb-16">About Me</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/3"><img src="images/Photo.jpg" alt="Karan Sundaram" class="rounded-lg shadow-lg w-64 h-64 md:w-80 md:h-80 object-cover mx-auto"></div>
+                    <div class="md:w-2/3 text-lg text-slate-300 space-y-4">
+                        <p>Based in Rochester, NY, my journey into technology began on the factory floor, where I saw firsthand how data could solve tangible problems. At Titan and CooperVision, I dove deep into data analytics, building pipelines and dashboards that turned millions of records into a <strong>15-20% reduction</strong> in product defects.</p>
+                        <p>This passion led me from a foundation in Mechanical Engineering and Robotics to a Master's in Computer Science, driven by a desire to build intelligent systems that <strong>leverage data to perceive the world and solve critical business challenges</strong>. I am passionate about applying these skills to the most demanding problems, whether it's building robust systems for <strong class="title-gradient">self-driving vehicles</strong>, creating smarter <strong class="title-gradient">AI inspection tools for manufacturing</strong>, exploring the future of <strong class="title-gradient">3D reconstruction</strong>, or applying <strong class="title-gradient">data analytics to drive business insights</strong>.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Journey & Timeline Section -->
+            <section id="timeline" class="py-32 fade-in-section">
+                <h2 class="text-5xl font-extrabold text-center mb-20">My Journey</h2>
+                <div class="max-w-3xl mx-auto">
+                    <div class="relative space-y-12">
+                        <!-- Timeline Item: RIT -->
+                        <div class="timeline-item relative pl-12">
+                            <div class="absolute left-0 top-1 h-9 w-9 icon-gradient rounded-full flex items-center justify-center ring-8 ring-gray-900">
+                                <i class="fas fa-graduation-cap text-white"></i>
+                            </div>
+                            <div class="bg-custom-gray p-6 rounded-lg border border-custom-gray">
+                                <p class="text-sm text-slate-400">Aug 2024 – Expected Aug 2026</p>
+                                <h3 class="text-xl font-bold text-white mt-1">Master of Science in Computer Science</h3>
+                                <p class="text-slate-400 font-medium">Rochester Institute of Technology, Rochester, NY</p>
+                                <p class="text-slate-400 mt-2"><strong>GPA: 3.8/4.0</strong>. Coursework: Computer Vision, AI, Data Structures & Algorithms, Object-Oriented Programming.</p>
+                            </div>
+                        </div>
+                        <!-- Timeline Item: CooperVision -->
+                        <div class="timeline-item relative pl-12">
+                            <div class="absolute left-0 top-1 h-9 w-9 icon-gradient rounded-full flex items-center justify-center ring-8 ring-gray-900">
+                                <i class="fas fa-briefcase text-white"></i>
+                            </div>
+                            <div class="bg-custom-gray p-6 rounded-lg border border-custom-gray">
+                                 <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-sm text-slate-400">Jun 2025 – Present</p>
+                                        <h3 class="text-xl font-bold text-white mt-1">Data and Analytics Intern</h3>
+                                        <p class="text-slate-400 font-medium">CooperVision, Rochester, NY</p>
+                                    </div>
+                                    <span class="bg-slate-700 text-xs font-semibold text-slate-300 px-2 py-1 rounded-full whitespace-nowrap">Contact Lens Manufacturing</span>
+                                </div>
+                                <ul class="mt-2 list-disc list-inside text-slate-400 space-y-1">
+                                    <li>Engineered and implemented a stored procedure in MS SQL to automate quality containment logic, classifying over <strong>1 million orders</strong> and reducing manual sorting efforts by <strong>20%</strong>.</li>
+                                    <li>Optimized complex queries across <strong>10+ production databases</strong>, decreasing data retrieval time by over <strong>75%</strong> to enable real-time production monitoring.</li>
+                                    <li>Built and automated live Tableau dashboards with the optimized data pipelines, providing stakeholders with immediate, actionable insights into production volume and quality metrics.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Timeline Item: Titan -->
+                        <div class="timeline-item relative pl-12">
+                            <div class="absolute left-0 top-1 h-9 w-9 icon-gradient rounded-full flex items-center justify-center ring-8 ring-gray-900">
+                                <i class="fas fa-briefcase text-white"></i>
+                            </div>
+                            <div class="bg-custom-gray p-6 rounded-lg border border-custom-gray">
+                                 <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-sm text-slate-400">Aug 2021 – Jun 2024</p>
+                                        <h3 class="text-xl font-bold text-white mt-1">Data Analyst – Process Quality</h3>
+                                        <p class="text-slate-400 font-medium">Titan Company Limited, Hosur, India</p>
+                                    </div>
+                                    <span class="bg-slate-700 text-xs font-semibold text-slate-300 px-2 py-1 rounded-full whitespace-nowrap">Watches Manufacturing</span>
+                                </div>
+                                <ul class="mt-2 list-disc list-inside text-slate-400 space-y-1">
+                                    <li>Spearheaded data-driven improvements by developing reports in Excel, Power BI, and Looker Studio, leading a <strong>6-member team</strong> whose actions achieved a <strong>20% reduction</strong> in customer returns and a <strong>15% reduction</strong> in internal rejections.</li>
+                                    <li>Conducted advanced data analysis (root cause analysis, trends) in Excel, linking in-house quality performance to external market impact, improving market impact by <strong>15%</strong>.</li>
+                                    <li>Automated data analysis and dashboarding processes in Looker Studio, boosting reporting efficiency by <strong>10%</strong> across multiple departments and receiving the <strong>"Best GET Project Presentation Award."</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Timeline Item: Anna University -->
+                        <div class="timeline-item relative pl-12">
+                             <div class="absolute left-0 top-1 h-9 w-9 icon-gradient rounded-full flex items-center justify-center ring-8 ring-gray-900">
+                                <i class="fas fa-graduation-cap text-white"></i>
+                            </div>
+                            <div class="bg-custom-gray p-6 rounded-lg border border-custom-gray">
+                                <p class="text-sm text-slate-400">Graduated May 2021</p>
+                                <h3 class="text-xl font-bold text-white mt-1">Bachelor of Engineering in Mechanical Engineering</h3>
+                                <p class="text-slate-400 font-medium">Thiagarajar College of Engineering, India</p>
+                                <p class="text-slate-400 mt-2"><strong>GPA: 9.72/10</strong>. Coursework: Problem Solving Using C, Python Programming, Robotics.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="py-32 fade-in-section">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-extrabold">My Portfolio</h2>
+                    <p class="text-slate-400 mt-4 max-w-2xl mx-auto">A selection of projects showcasing my skills in data, AI, and software engineering. Click on any card to see a detailed breakdown.</p>
+                </div>
+
+                <!-- Featured Projects -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold mb-8 text-center">Featured Projects</h3>
+                    <div class="max-w-6xl mx-auto">
+                            <div id="featured-projects" class="grid md:grid-cols-2 gap-8">
+                                <!-- JS Injected -->
+                            </div>
+                   </div>
+                </div>
+
+                <!-- All Projects -->
+                <h3 class="text-3xl font-bold mb-8 text-center">All Projects</h3>
+                <!-- Filter Buttons -->
+                <div id="filter-buttons" class="flex flex-wrap justify-center gap-2 mb-12">
+                    <!-- JS Injected -->
+                </div>
+                <!-- Project Grid -->
+                <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- JS Injected -->
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills" class="py-32 fade-in-section">
+                 <h2 class="text-5xl font-extrabold text-center mb-16">Technical Skills</h2>
+                 <div class="bg-custom-gray rounded-lg p-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+                        <!-- Programming -->
+                        <div class="p-6 rounded-lg">
+                            <h3 class="text-xl font-bold title-gradient mb-4">Programming</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Python</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">C++</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Java</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">MATLAB</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Multi-threading</span>
+                            </div>
+                        </div>
+                        <!-- ML & Computer Vision -->
+                        <div class="p-6 rounded-lg">
+                            <h3 class="text-xl font-bold title-gradient mb-4">ML & Computer Vision</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">PyTorch</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">OpenCV</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Transformers</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Albumentations</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Matplotlib</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Scikit-learn</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">GPU Training</span>
+                            </div>
+                        </div>
+                        <!-- Data & Analytics -->
+                         <div class="p-6 rounded-lg">
+                            <h3 class="text-xl font-bold title-gradient mb-4">Data & Analytics</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">MS SQL Server</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">PostgreSQL</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Pandas & NumPy</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Tableau</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Power BI</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Looker Studio</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Advanced Excel</span>
+                            </div>
+                        </div>
+                        <!-- Data Engineering -->
+                         <div class="p-6 rounded-lg">
+                            <h3 class="text-xl font-bold title-gradient mb-4">Data Engineering</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Apache Airflow</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">PySpark</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">ETL/ELT</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Data Pipelines</span>
+                            </div>
+                        </div>
+                        <!-- Developer Tools & Cloud -->
+                         <div class="p-6 rounded-lg">
+                            <h3 class="text-xl font-bold title-gradient mb-4">Dev Tools & Cloud</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Git & GitHub</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Docker</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">HTML & CSS</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">React.js</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Node.js</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">Azure</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">AWS</span>
+                                <span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">JIRA</span>
+                            </div>
+                        </div>
+                     </div>
+                 </div>
+            </section>
+
+            <!-- Certifications Section -->
+            <section id="certifications" class="py-32 fade-in-section">
+                <h2 class="text-5xl font-extrabold text-center mb-16">Certifications</h2>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                    <a href="https://learn.microsoft.com/en-us/users/kirubhakaranmeenakshisundaram-3358/credentials/53df814ea9590e6" target="_blank" class="block p-6 bg-custom-gray border border-custom-gray rounded-lg hover:bg-gray-800 transition-colors">
+                        <p class="font-bold text-lg text-white">Microsoft Certified: Azure AI Fundamentals (AI-900)</p>
+                        <p class="text-slate-400">Microsoft</p>
+                    </a>
+                    <a href="https://coursera.org/share/bb8e67193bd7a23a9c1623cec8d0588e" target="_blank" class="block p-6 bg-custom-gray border border-custom-gray rounded-lg hover:bg-gray-800 transition-colors">
+                        <p class="font-bold text-lg text-white">Computer Vision Engineer Professional Certificate</p>
+                        <p class="text-slate-400">MathWorks / Coursera</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section id="testimonials" class="py-32 fade-in-section">
+                <h2 class="text-5xl font-extrabold text-center mb-16">What Colleagues Say</h2>
+                <div class="max-w-3xl mx-auto relative">
+                    <div class="testimonial-slider">
+                        <div id="slides-container" class="slides-container">
+                            <!-- JS Injected -->
+                        </div>
+                    </div>
+                    <div id="pagination-dots" class="text-center mt-8">
+                        <!-- JS Injected -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-32 fade-in-section text-center">
+                <h2 class="text-5xl font-extrabold">Get In Touch</h2>
+                <p class="text-slate-400 mt-4 mb-8 max-w-xl mx-auto">I'm open to new opportunities and collaborations. I'd love to hear from you!</p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                     <a href="mailto:kirubhakaranms@gmail.com" class="btn-gradient w-full sm:w-auto inline-block text-white font-semibold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105">Say Hello</a>
+                     <a href="resume.pdf" target="_blank" class="w-full sm:w-auto inline-block bg-custom-gray border border-custom-gray hover:bg-gray-800 text-slate-200 font-semibold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105">Download Resume</a>
+                </div>
+                 <div class="flex justify-center space-x-6 mt-10">
+                    <a href="https://www.linkedin.com/in/kirubhakaranm/" target="_blank" class="text-slate-400 hover:text-blue-500 transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin fa-2x"></i></a>
+                    <a href="https://github.com/kirubhakaranm/" target="_blank" class="text-slate-400 hover:text-blue-500 transition-colors" aria-label="GitHub"><i class="fab fa-github fa-2x"></i></a>
+                    <a href="https://public.tableau.com/app/profile/kirubhakaran.m3456/vizzes" target="_blank" class="text-slate-400 hover:text-blue-500 transition-colors" aria-label="Tableau"><i class="fas fa-chart-bar fa-2x"></i></a>
+                    <a href="https://leetcode.com/u/Kirubhakaran_M/" target="_blank" class="text-slate-400 hover:text-blue-500 transition-colors" aria-label="LeetCode"><i class="fas fa-code fa-2x"></i></a>
+                    <a href="https://www.coursera.org/learner/kirubhakaranm" target="_blank" class="text-slate-400 hover:text-blue-500 transition-colors" aria-label="Coursera"><i class="fas fa-graduation-cap fa-2x"></i></a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-custom-gray py-8">
+        <div class="container mx-auto px-6 text-center text-slate-500">
+            <p>&copy; 2025 Kirubhakaran Meenakshi Sundaram. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="modal fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div id="modal-content" class="modal-content gradient-border-modal bg-custom-gray w-full max-w-3xl max-h-[90vh] rounded-lg p-8 transform scale-95">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-2xl font-bold"></h3>
+                <button id="modal-close" class="text-slate-400 hover:text-white text-3xl">&times;</button>
+            </div>
+            <div id="modal-body" class="space-y-6">
+                <!-- Content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- DATA ---
+        // https://placehold.co/600x400/111111/FFFFFF?text=Semantic+Segmentation
+        const projectData = [
+            { id: 'semantic-segmentation', featured: true, category: 'autonomy', title: 'End-to-End Semantic Segmentation', summary: 'Engineered a complete pipeline to train and benchmark segmentation models for urban driving applications.', thumbnail: 'images/semantic_segmentation.gif', github: 'https://github.com/kirubhakaranm/urban-scene-semantic-segmentation', carb: { context: 'The goal was to understand urban driving scenes by accurately segmenting objects like roads, vehicles, and pedestrians. This required building a robust deep learning pipeline from scratch.', action: 'I engineered a custom <strong>UNet</strong> model and benchmarked it against a state-of-the-art <strong >SegFormer</strong>. The pipeline included an <strong >AdamW optimizer</strong>, <strong >OneCycleLR scheduling</strong>, and class weighting to handle data imbalance. I logged all experiments with TensorBoard and deployed both models for a side-by-side inference comparison on real dashcam video.', result: 'The custom UNet achieved a <strong >Mean IoU of 0.55</strong> on the validation set, providing a solid baseline. The visual comparison clearly demonstrated the performance trade-offs between the custom model and the larger SegFormer.', tools: ['PyTorch', 'Transformers', 'OpenCV', 'TensorBoard'] } },
+            { id: 'etl-pipeline', featured: true, category: 'de', title: 'Automated ETL Pipeline with Airflow', summary: 'Orchestrated a robust, automated ETL pipeline to process and consolidate raw toll data from multiple, disparate sources daily.', thumbnail: 'images/etl_pipeline_airflow.png', github: 'https://github.com/kirubhakaranm/ETL_Using_Airflow_Python_BashOperator', carb: { context: 'A toll company needed to consolidate daily data from various sources and formats (CSV, TSV, fixed-width) into a unified database for analysis.', action: 'I designed and built an ETL pipeline using <strong >Apache Airflow</strong>. I created a series of DAGs that used Python and Bash scripts to automate the collection, transformation, and loading of data. To ensure reliability, I implemented <strong >automated retries</strong> for transient failures and email alerts for critical errors.', result: 'The pipeline successfully automated the daily data consolidation process, ensuring high data integrity and <strong >saving hours of manual work</strong> each day.', tools: ['Apache Airflow', 'Python', 'Bash', 'ETL'] } },
+            { id: 'duct-cleaning-robot', category: 'robotics', title: 'Duct Cleaning Robot Prototype', summary: 'Designed, fabricated, and tested a functional remote-controlled robot for inspecting and cleaning HVAC air ducts.', thumbnail: 'images/duct_cleaning_robot.gif', github: null, carb: { context: 'As a final year undergraduate project, my team and I were tasked with creating a solution for cleaning horizontal air ducts in ventilation systems, which are often difficult to access manually.', action: 'We followed a comprehensive <strong >engineering design process</strong>, starting with benchmarking and product specification. I was involved in the CAD modeling (<strong >SOLIDWORKS</strong>), material selection, and fabrication. I programmed the <strong >Arduino</strong> microcontroller for joystick control and integrated a webcam for a live video feed. We iterated through <strong >three prototypes</strong> based on testing feedback, incorporating 3D-printed components and tracked wheels for better traction.', result: 'We produced a fully functional prototype that could successfully navigate and clean a test duct. The project demonstrated a complete design lifecycle, from concept and simulation (<strong >ANSYS</strong>) to fabrication, testing, and documentation.', tools: ['Arduino', 'SOLIDWORKS', 'Ansys', 'CAD', 'Prototyping', 'Fabrication'] } },
+            { id: 'ai-defect-inspection', category: 'ai-quality', title: 'AI-Powered Defect Inspection', summary: 'Led the project management and data pipeline orchestration for an AI system to automate watch case defect inspection.', thumbnail: 'images/ai_inspection.png', github: null, carb: { context: 'Manual inspection of watch cases was time-consuming and prone to human error. The goal was to automate this process using AI to improve efficiency and consistency.', action: 'I led the end-to-end project management, from vendor evaluation and feasibility studies to defining project requirements. I managed all cross-functional communication and orchestrated the data pipeline, which included curating and physically annotating a dataset of over <strong >150 watch samples</strong> to ensure the model could generalize well.', result: 'Successfully oversaw the <strong >Proof of Concept (POC)</strong> execution, which led to the adoption of the AI technology, paving the way for a more streamlined and accurate quality control process.', tools: ['Project Management', 'Stakeholder Management', 'Vendor Coordination', 'Data Curation'] } },
+            { id: 'smart-parking', category: 'autonomy', title: 'Smart Parking Object Detection', summary: 'Fine-tuned a YOLOX model in MATLAB to accurately detect EV charging stations and accessible parking symbols.', thumbnail: 'images/parking_object_detection.png', github: 'https://github.com/kirubhakaranm/yolox-smart-parking-detection', carb: { context: 'To automate parking availability detection, a system was needed to identify specific parking infrastructure like EV chargers and accessibility signs.', action: 'I took a pre-trained <strong >YOLOX Tiny</strong> model and fine-tuned it on a custom-collected dataset. I rigorously evaluated its performance by analyzing <strong >mean Average Precision (mAP)</strong> and precision-recall curves, and systematically tested various confidence thresholds to find the optimal balance.', result: 'The fine-tuned model achieved high accuracy in detecting the target objects, providing a viable solution for an automated smart parking system.', tools: ['MATLAB', 'Deep Learning Toolbox', 'YOLOX'] } },
+            { id: 'optical-flow', category: 'autonomy', title: 'Vehicle Motion Estimation via Optical Flow', summary: 'Analyzed traffic patterns by implementing the Farnebäck optical flow algorithm for pixel-wise motion vector estimation.', thumbnail: 'images/vehicle_segmentation_optical_flow.png', github: 'https://github.com/kirubhakaranm/vehicle-motion-estimation-optical-flow', carb: { context: 'Understanding the dynamic movement and flow of traffic is a core challenge in autonomous systems. This project aimed to quantify vehicle motion from a static video feed.', action: 'I implemented the <strong >Farnebäck dense optical flow</strong> algorithm in MATLAB to estimate pixel-wise motion vectors between consecutive video frames. I then developed a pipeline to create dynamic motion masks, segmenting moving vehicles from the background.', result: 'The system successfully quantified directional traffic flow and visualized the movement with overlaid bounding boxes, providing a clear analysis of traffic patterns.', tools: ['MATLAB', 'Optical Flow', 'Video Processing', 'Image Segmentation'] } },
+            { id: 'vehicle-segmentation', category: 'autonomy', title: 'Automated Vehicle Segmentation', summary: 'Developed a pipeline to segment moving vehicles from static video frames using background subtraction and morphological operations.', thumbnail: 'images/vehicle_segmentation_background_subtraction.gif', github: 'https://github.com/kirubhakaranm/TrafficVision_AutomatedVehicleSegmentation', carb: { context: 'Isolating individual vehicles in traffic footage is a fundamental step for tracking and analysis. This project focused on creating a non-deep-learning pipeline for this task.', action: 'I developed a full pipeline in MATLAB that used <strong >background subtraction</strong> to identify moving objects. To refine the results, I applied <strong >morphological operations</strong> like erosion and dilation to clean the segmentation masks. Finally, I used region analysis (regionprops) to count the vehicles and overlay bounding boxes.', result: 'The pipeline effectively segmented and counted vehicles in the test video, demonstrating a strong grasp of classical computer vision techniques for motion analysis.', tools: ['MATLAB', 'Background Subtraction', 'Morphological Operations'] } },
+            { id: 'asl-classification', category: 'cv', title: 'ASL Alphabet Classification', summary: 'Built and trained a ResNet50 model to classify American Sign Language alphabet gestures with high accuracy.', thumbnail: 'images/asl_classification.png', github: 'https://github.com/kirubhakaranm/ASLAlphabetClassificationResNet50', carb: { context: 'The challenge was to build a reliable system to translate static images of American Sign Language (ASL) hand gestures for the alphabet into text.', action: 'I utilized a pre-trained <strong >ResNet50</strong> model and fine-tuned it on a public ASL alphabet dataset. The process involved image preprocessing, <strong >data augmentation</strong> to improve model generalization, and training the model to achieve high classification accuracy.', result: 'The model successfully learned to differentiate between the different hand signs, achieving over <strong >95% accuracy</strong> on the test set and demonstrating the power of transfer learning for image classification tasks.', tools: ['PyTorch', 'ResNet50', 'Transfer Learning', 'NumPy'] } },
+            { id: 'image-stitching', category: 'cv', title: 'Image Stitching using SURF', summary: 'Created a panorama by stitching multiple images together using SURF feature matching and homography estimation.', thumbnail: 'images/image_stitching.png', github: 'https://github.com/kirubhakaranm/ImageStitchingUsingSURFFeatureMatching', carb: { context: 'The objective was to create a wide-angle panoramic image from a set of overlapping pictures, a foundational task in computational photography.', action: 'I implemented a pipeline that first detected <strong >SURF keypoints</strong> in each image. I then matched these features across images and used the <strong >RANSAC</strong> algorithm to robustly estimate the <strong >homography matrix</strong> (the perspective transform). Finally, I warped and blended the images to create a seamless panorama.', result: 'The system successfully stitched multiple images into a coherent panoramic view, showcasing proficiency in feature detection, matching, and geometric transformations.', tools: ['MATLAB', 'SURF', 'RANSAC', 'Homography'] } },
+            { id: 'feedback-portal', category: 'swe', title: 'Product Quality Feedback Portal', summary: 'Led the migration from an email-based system to a centralized feedback portal, improving issue resolution time by 30%.', thumbnail: 'images/product_quality_feedback_portal.png', github: null, carb: { context: 'The existing process for managing product quality feedback was inefficient, relying on scattered emails. A centralized system was needed to streamline bug tracking and resolution.', action: 'I led the project by first building a master database of over <strong >1,500 products</strong>. I then conducted more than <strong >10 trial implementations</strong> with over <strong >20 users</strong> to gather feedback and identify critical bugs. I documented and tracked all issues in detailed reports, coordinating directly with the software development team.', result: 'The new portal centralized all feedback, and my efficient bug tracking and coordination process reduced the average issue resolution time by <strong >30%</strong>.', tools: ['Project Management', 'User Testing', 'Bug Tracking', 'Database Management', 'JIRA'] } },
+            { id: 'tigers-market', category: 'swe', title: 'Tigers Market | Full-Stack App', summary: 'Co-developed a full-stack marketplace for the RIT student community to promote sustainable trading of goods.', thumbnail: 'images/tigers_market.gif', github: 'https://devpost.com/software/tigers-market', carb: { context: 'During the BrickHack 11 Hackathon, our team aimed to create a platform to facilitate student-to-student commerce and promote sustainability.', action: 'I contributed to implementing core features like product listing, dynamic filtering, and list creation. We utilized a <strong >RESTful API</strong> architecture to ensure seamless communication between the <strong >React.js</strong> frontend and the <strong >MongoDB</strong> backend.', result: 'We successfully deployed a functional prototype within the hackathon timeframe, demonstrating a clean user experience and robust backend functionality.', tools: ['React.js', 'MongoDB', 'Node.js', 'REST API'] } }
+        ];
+
+        const testimonials = [
+            { quote: "Karan quickly understood what was needed and was quick to turnaround some very well written code. The code he developed was clean, clear and concise... A direct comment regarding Karan’s work from a teammate to me was, ‘Yeah, Karan nailed it.’", author: "Bruce Clifford", title: "Senior Web Developer, CooperVision" },
+            { quote: "Kirubhakaran is an exceptionally curious and passionate professional, always eager to learn and share his knowledge with others. He approaches every task as an opportunity to explore new areas and has consistently demonstrated a commitment to personal and professional growth.", author: "Balaji Yuvaraju", title: "Manager - Quality, Titan Company Limited" }
+        ];
+
+        const categories = { 'all': 'All', 'autonomy': 'Vehicle Autonomy', 'cv': 'Computer Vision', 'de': 'Data Engineering', 'robotics': 'Robotics & Engineering', 'ai-quality': 'AI in Quality', 'swe': 'Software & Web Development' };
+
+        // --- DOM ELEMENTS ---
+        const featuredGrid = document.getElementById('featured-projects');
+        const projectGrid = document.getElementById('project-grid');
+        const filterButtonsContainer = document.getElementById('filter-buttons');
+        const modal = document.getElementById('project-modal');
+        const modalContent = document.getElementById('modal-content');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const modalCloseBtn = document.getElementById('modal-close');
+        const slidesContainer = document.getElementById('slides-container');
+        const paginationDotsContainer = document.getElementById('pagination-dots');
+
+        // --- FUNCTIONS ---
+        function createProjectCard(project) {
+            const card = document.createElement('div');
+            card.className = 'project-card bg-custom-gray rounded-lg cursor-pointer transition-all duration-300';
+            card.dataset.projectId = project.id;
+            card.dataset.category = project.category;
+
+            card.innerHTML = `
+                <div class="rounded-lg overflow-hidden">
+                    <img src="${project.thumbnail}" alt="${project.title}" class="w-full h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x400/111111/FFFFFF?text=Image+Not+Found';">
+                    <div class="p-6 bg-custom-gray">
+                        <span class="text-sm font-semibold text-white px-3 py-1 rounded-full tag-gradient">${categories[project.category]}</span>
+                        <h3 class="text-xl font-bold mt-3 mb-2 text-white">${project.title}</h3>
+                        <p class="text-slate-400">${project.summary}</p>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderProjects(filter = 'all') {
+            projectGrid.innerHTML = '';
+            const filteredProjects = filter === 'all' 
+                ? projectData 
+                : projectData.filter(p => p.category === filter);
+
+            filteredProjects.forEach(project => {
+                projectGrid.appendChild(createProjectCard(project));
+            });
+        }
+
+        function renderFeaturedProjects() {
+            featuredGrid.innerHTML = '';
+            projectData.filter(p => p.featured).forEach(project => {
+                const card = createProjectCard(project);
+                card.classList.add('featured-project');
+                featuredGrid.appendChild(card);
+            });
+        }
+        
+        function renderFilterButtons() {
+            filterButtonsContainer.innerHTML = '';
+            Object.keys(categories).forEach(key => {
+                const button = document.createElement('button');
+                button.className = 'filter-btn py-2 px-4 bg-custom-gray border border-custom-gray rounded-full text-slate-300 hover:text-white transition-colors';
+                if (key === 'all') button.classList.add('active');
+                button.dataset.filter = key;
+                button.textContent = categories[key];
+                filterButtonsContainer.appendChild(button);
+            });
+        }
+
+        function openModal(title, bodyHtml) {
+            modalTitle.textContent = title;
+            modalBody.innerHTML = bodyHtml;
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-95');
+        }
+
+        function openProjectModal(projectId) {
+            const project = projectData.find(p => p.id === projectId);
+            if (!project) return;
+            
+            const bodyHtml = `
+                <div class="space-y-4">
+                    <div class="mb-6">
+                        <img src="${project.thumbnail}" alt="${project.title}" class="w-1/2 h-auto max-h-64 object-cover rounded-lg mx-auto" onerror="this.onerror=null;this.src='https://placehold.co/600x400/111111/FFFFFF?text=Image+Not+Found';">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-blue-400">Context</h4>
+                        <p class="text-slate-300">${project.carb.context}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-green-400">Action</h4>
+                        <p class="text-slate-300">${project.carb.action}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-yellow-400">Result</h4>
+                        <p class="text-slate-300">${project.carb.result}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-purple-400">Tools & Technologies</h4>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            ${project.carb.tools.map(tool => `<span class="bg-slate-700 text-slate-200 py-1 px-3 rounded-full text-sm">${tool}</span>`).join('')}
+                        </div>
+                    </div>
+                    ${project.github ? `<div class="pt-4"><a href="${project.github}" target="_blank" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg">View on GitHub <i class="fab fa-github ml-2"></i></a></div>` : ''}
+                </div>
+            `;
+            openModal(project.title, bodyHtml);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.add('scale-95');
+        }
+
+        // --- TESTIMONIAL SLIDER LOGIC ---
+        let currentSlide = 0;
+        function showSlide(index) {
+            slidesContainer.style.transform = `translateX(-${index * 100}%)`;
+            document.querySelectorAll('.pagination-dot').forEach(dot => dot.classList.remove('active'));
+            document.querySelector(`.pagination-dot[data-slide="${index}"]`).classList.add('active');
+            currentSlide = index;
+        }
+
+        testimonials.forEach((testimonial, index) => {
+            // Create slide
+            const slide = document.createElement('div');
+            slide.className = 'slide p-8 text-center';
+            slide.innerHTML = `
+                <p class="text-2xl italic text-slate-300">"${testimonial.quote}"</p>
+                <p class="mt-6 font-bold text-white">${testimonial.author}</p>
+                <p class="text-slate-400">${testimonial.title}</p>
+            `;
+            slidesContainer.appendChild(slide);
+
+            // Create dot
+            const dot = document.createElement('span');
+            dot.className = 'pagination-dot';
+            dot.dataset.slide = index;
+            dot.addEventListener('click', () => showSlide(index));
+            paginationDotsContainer.appendChild(dot);
+        });
+
+        // --- EVENT LISTENERS ---
+        filterButtonsContainer.addEventListener('click', (e) => {
+            if (e.target.matches('.filter-btn')) {
+                const filter = e.target.dataset.filter;
+                document.querySelector('.filter-btn.active').classList.remove('active');
+                e.target.classList.add('active');
+                renderProjects(filter);
+            }
+        });
+        
+        document.getElementById('projects').addEventListener('click', (e) => {
+            const card = e.target.closest('.project-card');
+            if (card) {
+                openProjectModal(card.dataset.projectId);
+            }
+        });
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- SCROLL ANIMATION LOGIC ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const sections = document.querySelectorAll('.fade-in-section');
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- INITIAL RENDER ---
+        renderFeaturedProjects();
+        renderFilterButtons();
+        renderProjects();
+        if (testimonials.length > 0) {
+            showSlide(0);
+        }
+    });
+    </script>
+</body>
+</html>
